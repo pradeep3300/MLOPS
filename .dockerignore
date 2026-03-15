@@ -1,0 +1,16 @@
+.git
+.venv
+venv
+env
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.mypy_cache
+.ipynb_checkpoints
+logs
+mlruns
+artifacts
+notebook
+*.log

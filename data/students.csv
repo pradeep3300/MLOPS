@@ -1,0 +1,31 @@
+gender,race_ethnicity,parental_level_of_education,lunch,test_preparation_course,reading_score,writing_score,math_score
+female,group B,bachelor's degree,standard,none,72,74,75
+female,group C,some college,standard,completed,90,88,93
+male,group A,high school,free/reduced,none,47,44,45
+male,group D,associate's degree,standard,completed,81,79,84
+female,group E,master's degree,standard,completed,94,96,98
+male,group C,some high school,free/reduced,none,58,55,54
+female,group D,associate's degree,standard,none,76,78,73
+male,group B,some college,standard,completed,68,70,72
+female,group A,high school,free/reduced,none,61,60,59
+male,group E,bachelor's degree,standard,completed,88,84,91
+female,group C,some college,standard,none,70,73,71
+male,group D,master's degree,standard,completed,92,90,95
+female,group B,some high school,free/reduced,completed,65,67,68
+male,group A,high school,free/reduced,none,52,50,49
+female,group E,associate's degree,standard,completed,84,86,87
+male,group C,some college,standard,none,75,72,74
+female,group D,bachelor's degree,standard,completed,89,92,94
+male,group B,some high school,free/reduced,none,43,46,41
+female,group A,high school,standard,completed,77,80,79
+male,group E,master's degree,standard,completed,96,95,99
+female,group C,associate's degree,free/reduced,none,63,66,62
+male,group D,some college,standard,completed,82,80,85
+female,group B,bachelor's degree,standard,completed,91,93,95
+male,group A,some high school,free/reduced,none,55,53,52
+female,group E,master's degree,standard,completed,87,89,90
+male,group C,high school,free/reduced,completed,66,64,67
+female,group D,some college,standard,none,74,76,75
+male,group B,associate's degree,standard,completed,79,77,81
+female,group A,some high school,free/reduced,none,57,59,56
+male,group E,bachelor's degree,standard,completed,85,83,88

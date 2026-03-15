@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Student Math Score</title>
+    <style>
+        :root {
+            --bg: #f2f1ea;
+            --surface: rgba(255, 255, 255, 0.94);
+            --ink: #1e293b;
+            --muted: #5b6472;
+            --accent: #1f7a72;
+            --accent-soft: rgba(31, 122, 114, 0.12);
+            --danger: #af3f32;
+            --border: rgba(30, 41, 59, 0.12);
+            --shadow: 0 24px 55px rgba(46, 62, 87, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Trebuchet MS", Verdana, sans-serif;
+            color: var(--ink);
+            background:
+                linear-gradient(135deg, rgba(31, 122, 114, 0.12), transparent 30%),
+                radial-gradient(circle at 100% 0%, rgba(175, 63, 50, 0.14), transparent 25%),
+                var(--bg);
+            padding: 36px 18px;
+        }
+
+        .container {
+            width: min(1100px, 100%);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            line-height: 1;
+            margin: 10px 0 16px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .tag {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 8px 14px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 14px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #fff;
+            font-size: 0.98rem;
+            color: var(--ink);
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid rgba(31, 122, 114, 0.25);
+            border-color: rgba(31, 122, 114, 0.4);
+        }
+
+        .actions {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-top: 6px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #1f7a72, #14594f);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        a {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .result {
+            margin-top: 24px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: rgba(31, 122, 114, 0.09);
+            border: 1px solid rgba(31, 122, 114, 0.18);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .error {
+            margin-top: 24px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(175, 63, 50, 0.08);
+            border: 1px solid rgba(175, 63, 50, 0.2);
+            color: var(--danger);
+            line-height: 1.5;
+        }
+
+        .tip-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .tip {
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .tip strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <span class="tag">Live Prediction Form</span>
+            <h1 class="title">Estimate a student's math score.</h1>
+            <p class="subtitle">
+                Submit a few demographic and exam-related features. The saved preprocessing pipeline and best regression model will generate a predicted math score.
+            </p>
+
+            <div class="tip-list">
+                <div class="tip">
+                    <strong>What this app uses</strong>
+                    Encoded categorical variables, scaled numeric features, and the best model selected from three regression algorithms.
+                </div>
+                <div class="tip">
+                    <strong>Why it is demo-friendly</strong>
+                    If trained artifacts are missing, the project automatically runs the full training pipeline before prediction.
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <form action="/predictdata" method="post">
+                <div class="field">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="race_ethnicity">Race / Ethnicity</label>
+                    <select id="race_ethnicity" name="race_ethnicity" required>
+                        <option value="group A">Group A</option>
+                        <option value="group B">Group B</option>
+                        <option value="group C">Group C</option>
+                        <option value="group D">Group D</option>
+                        <option value="group E">Group E</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="parental_level_of_education">Parental Level of Education</label>
+                    <select id="parental_level_of_education" name="parental_level_of_education" required>
+                        <option value="some high school">Some High School</option>
+                        <option value="high school">High School</option>
+                        <option value="some college">Some College</option>
+                        <option value="associate's degree">Associate's Degree</option>
+                        <option value="bachelor's degree">Bachelor's Degree</option>
+                        <option value="master's degree">Master's Degree</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="lunch">Lunch Type</label>
+                    <select id="lunch" name="lunch" required>
+                        <option value="standard">Standard</option>
+                        <option value="free/reduced">Free / Reduced</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="test_preparation_course">Test Preparation Course</label>
+                    <select id="test_preparation_course" name="test_preparation_course" required>
+                        <option value="none">None</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="reading_score">Reading Score</label>
+                    <input id="reading_score" name="reading_score" type="number" min="0" max="100" step="1" placeholder="Enter reading score" required>
+                </div>
+
+                <div class="field">
+                    <label for="writing_score">Writing Score</label>
+                    <input id="writing_score" name="writing_score" type="number" min="0" max="100" step="1" placeholder="Enter writing score" required>
+                </div>
+
+                <div class="actions">
+                    <button type="submit">Predict Math Score</button>
+                    <a href="/">Back to Project Overview</a>
+                </div>
+            </form>
+
+            {% if results %}
+            <div class="result">{{ results }}</div>
+            {% endif %}
+
+            {% if error_message %}
+            <div class="error">{{ error_message }}</div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
